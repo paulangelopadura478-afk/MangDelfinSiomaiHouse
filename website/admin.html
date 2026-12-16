@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales &amp; Analytics Dashboard — Mang Delfin Siomai House</title>
+  <link rel="icon" type="image/x-icon" href="assets/app.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #f6f3ee;
+      --surface-header: #ffffff;
+      --surface-card: #ffffff;
+      --surface-subtle: #faf8f5;
+      --surface-btn: #f8f5f0;
+      --surface-btn-hover: #efe9e0;
+      --border-subtle: #e7ddd2;
+      --text-main: #1c1614;
+      --text-muted: #645550;
+      --text-dim: #8c7c76;
+      --brand-crimson: #8b182e;
+      --brand-crimson-soft: rgba(139, 24, 46, 0.1);
+      --amber-accent: #d97706;
+      --amber-bg: #fef3c7;
+      --emerald-accent: #059669;
+      --emerald-bg: #d1fae5;
+      --blue-accent: #2563eb;
+      --blue-bg: #dbeafe;
+      --shadow-card: 0 6px 20px rgba(28, 22, 20, 0.05);
+      --chart-grid: rgba(28, 22, 20, 0.07);
+      --chart-tick: #645550;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface-header: #111722;
+      --surface-card: #151d2a;
+      --surface-subtle: #182232;
+      --surface-btn: #1c2433;
+      --surface-btn-hover: #253144;
+      --border-subtle: #232d40;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --brand-crimson: #e11d48;
+      --brand-crimson-soft: rgba(225, 29, 72, 0.16);
+      --amber-accent: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --emerald-accent: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --blue-accent: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.16);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.3);
+      --chart-grid: rgba(148, 163, 184, 0.12);
+      --chart-tick: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .dash-header {
+      background: var(--surface-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .dash-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dash-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .dash-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dash-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.42rem 0.75rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: var(--brand-crimson);
+      color: #ffffff;
+    }
+
+    .ctrl-input,
+    .ctrl-btn {
+      background: var(--surface-btn);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.46rem 0.8rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-input:hover {
+      background: var(--surface-btn-hover);
+      border-color: var(--brand-crimson);
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.2;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #ffffff;
+    }
+
+    .ctrl-btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    .dash-main {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .pill-crimson {
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald-accent);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber-accent);
+    }
+
+    .pill-blue {
+      background: var(--blue-bg);
+      color: var(--blue-accent);
+    }
+
+    .kpi-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .charts-bottom-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 1.2rem;
+    }
+
+    .panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .panel-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-wrap.tall {
+      height: 310px;
+    }
+
+    .chart-wrap.doughnut {
+      height: 240px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .rank-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--brand-crimson-soft);
+      color: var(--brand-crimson);
+      font-weight: 800;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rank-name {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rank-qty {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .rank-rev {
+      font-weight: 800;
+      color: var(--emerald-accent);
+      min-width: 78px;
+      text-align: right;
+    }
+
+    .table-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-crimson);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.68rem 0.75rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .method-badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .method-cash {
+      background: var(--emerald-bg);
+      color: var(--emerald-accent);
+    }
+
+    .method-gcash {
+      background: var(--blue-bg);
+      color: var(--blue-accent);
+    }
+
+    .pdf-link {
+      color: var(--brand-crimson);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+
+    .pdf-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .status-line {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .charts-grid,
+      .charts-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dash-header,
+      .dash-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-brand">
+      <img src="assets/logo.png" alt="Mang Delfin logo">
+      <div>
+        <div class="dash-title">Sales &amp; Analytics Dashboard</div>
+        <div class="dash-subtitle" id="sync-status">Connecting to Supabase receipts...</div>
+      </div>
+    </div>
+
+    <div class="dash-controls">
+      <div class="seg-group" id="range-group">
+        <button class="seg-btn active" data-range="today">Today</button>
+        <button class="seg-btn" data-range="7d">Last 7 Days</button>
+        <button class="seg-btn" data-range="all">All Time</button>
+      </div>
+
+      <input type="date" class="ctrl-input" id="custom-date" title="Filter by specific date">
+
+      <button class="ctrl-btn" id="demo-toggle" title="Include hardcoded past sales data">
+        <span id="demo-label">Past Data: ON</span>
+      </button>
+
+      <button class="ctrl-btn primary" id="refresh-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        <span>Refresh</span>
+      </button>
+
+      <button class="ctrl-btn" id="theme-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+
+      <a class="ctrl-btn" href="tv.html" target="_blank" rel="noopener">TV Display</a>
+      <a class="ctrl-btn" href="index.html">Storefront</a>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Net Revenue</span>
+          <span class="kpi-pill pill-emerald" id="kpi-period-pill">Today</span>
+        </div>
+        <div class="kpi-value" id="kpi-revenue">P0.00</div>
+        <div class="kpi-sub" id="kpi-revenue-sub">Gross P0.00 | Discounts P0.00</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Orders</span>
+          <span class="kpi-pill pill-crimson" id="kpi-items-pill">0 items</span>
+        </div>
+        <div class="kpi-value" id="kpi-orders">0</div>
+        <div class="kpi-sub" id="kpi-aov">Avg. order value: P0.00</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Cash vs. GCash</span>
+          <span class="kpi-pill pill-blue" id="kpi-cash-pct">0% Cash</span>
+        </div>
+        <div class="kpi-value" id="kpi-payment-split">P0 / P0</div>
+        <div class="kpi-sub" id="kpi-payment-sub">0 Cash | 0 GCash orders</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Peak Hour</span>
+          <span class="kpi-pill pill-amber" id="kpi-peak-orders">0 orders</span>
+        </div>
+        <div class="kpi-value" id="kpi-peak-hour">--</div>
+        <div class="kpi-sub" id="kpi-peak-sub">Busiest hour in selected range</div>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Hourly Peak Times &amp; Revenue</h2>
+            <p class="panel-sub">Order volume and revenue by hour of day</p>
+          </div>
+          <span class="status-line" id="hourly-summary">0 active hours</span>
+        </div>
+        <div class="chart-wrap tall">
+          <canvas id="hourly-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Top-Selling Items</h2>
+            <p class="panel-sub">Ranked by units sold</p>
+          </div>
+          <button class="ctrl-btn" id="group-items-btn">Group Base Items: ON</button>
+        </div>
+        <div class="chart-wrap tall">
+          <canvas id="items-chart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="charts-bottom-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Payment Breakdown</h2>
+            <p class="panel-sub">Revenue share by payment method</p>
+          </div>
+        </div>
+        <div class="chart-wrap doughnut">
+          <canvas id="payment-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Item Sales Leaderboard</h2>
+            <p class="panel-sub">Quantity and revenue per menu item</p>
+          </div>
+        </div>
+        <div class="rank-list" id="item-rank-list">
+          <div class="empty-state">No item sales in selected period.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Receipt History</h2>
+          <p class="panel-sub" id="table-count-sub">0 receipts shown</p>
+        </div>
+        <div class="table-tools">
+          <input type="search" class="search-input" id="receipt-search" placeholder="Search receipt code, txn #, or item...">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Txn #</th>
+              <th>Time</th>
+              <th>Items</th>
+              <th>Method</th>
+              <th>Discount</th>
+              <th>Total</th>
+              <th>Receipt</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-tbody">
+            <tr><td colspan="7" class="empty-state">Loading receipts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_REST_URL = "https://mrldrsfozwialdczmpwt.supabase.co/rest/v1";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ybGRyc2ZvendpYWxkY3ptcHd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzNjUxODYsImV4cCI6MjEwNTk0MTE4Nn0._3gPc_geUE70vx3nUfF_y5C3U884r2EEriaxXSPwPs0";
+    const RECEIPT_FN_URL = "https://mrldrsfozwialdczmpwt.supabase.co/functions/v1/receipt?code=";
+
+    let allReceipts = [];
+    let liveReceipts = [];
+    let includePastData = true;
+    let currentRange = "today";
+    let customDate = "";
+    let groupBaseItems = true;
+    let searchQuery = "";
+    let hourlyChart = null;
+    let itemsChart = null;
+    let paymentChart = null;
+
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("mdsh-admin-theme", theme);
+      themeLabel.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      if (allReceipts.length) renderDashboard();
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    const savedTheme = localStorage.getItem("mdsh-admin-theme") || "light";
+    applyTheme(savedTheme);
+
+    function peso(n) {
+      const val = Number(n) || 0;
+      return "P" + val.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function localYmd(d) {
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+
+    function parseReceiptDate(row) {
+      const raw = (row.transaction_time || "").trim();
+      const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+      if (match) {
+        const year = Number(match[1]);
+        const month = Number(match[2]) - 1;
+        const day = Number(match[3]);
+        let hour = match[4] ? Number(match[4]) : 0;
+        const min = match[5] ? Number(match[5]) : 0;
+        const sec = match[6] ? Number(match[6]) : 0;
+        const ampm = match[7] ? match[7].toUpperCase() : "";
+        if (ampm === "PM" && hour < 12) hour += 12;
+        if (ampm === "AM" && hour === 12) hour = 0;
+        return new Date(year, month, day, hour, min, sec);
+      }
+      if (row.created_at) {
+        const dt = new Date(row.created_at);
+        if (!Number.isNaN(dt.getTime())) return dt;
+      }
+      return new Date();
+    }
+
+    function formatHourLabel(h) {
+      if (h === 0) return "12 AM";
+      if (h < 12) return h + " AM";
+      if (h === 12) return "12 PM";
+      return (h - 12) + " PM";
+    }
+
+    function normalizeItemName(name) {
+      if (!groupBaseItems) return name || "Unknown";
+      return String(name || "Unknown").replace(/\s*\(w\/[^)]*\)\s*$/i, "").trim();
+    }
+
+    function getFilteredReceipts() {
+      const now = new Date();
+      const todayStr = localYmd(now);
+      const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+
+      return allReceipts.filter(r => {
+        const dt = r._date;
+        const ymd = localYmd(dt);
+        if (currentRange === "custom" && customDate) {
+          return ymd === customDate;
+        }
+        if (currentRange === "today") {
+          return ymd === todayStr;
+        }
+        if (currentRange === "7d") {
+          return dt >= sevenDaysAgo;
+        }
+        return true;
+      });
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderHourlyChart(filtered) {
+      const hourOrders = new Array(24).fill(0);
+      const hourRevenue = new Array(24).fill(0);
+
+      for (const r of filtered) {
+        const h = r._date.getHours();
+        hourOrders[h] += 1;
+        hourRevenue[h] += Number(r.total_amount ?? r.subtotal ?? 0);
+      }
+
+      let minH = 7;
+      let maxH = 21;
+      for (let h = 0; h < 24; h++) {
+        if (hourOrders[h] > 0) {
+          if (h < minH) minH = h;
+          if (h > maxH) maxH = h;
+        }
+      }
+
+      const labels = [];
+      const ordersData = [];
+      const revData = [];
+      let activeHours = 0;
+      for (let h = minH; h <= maxH; h++) {
+        labels.push(formatHourLabel(h));
+        ordersData.push(hourOrders[h]);
+        revData.push(Number(hourRevenue[h].toFixed(2)));
+        if (hourOrders[h] > 0) activeHours++;
+      }
+
+      document.getElementById("hourly-summary").textContent = activeHours + " active hour" + (activeHours === 1 ? "" : "s");
+
+      const ctx = document.getElementById("hourly-chart").getContext("2d");
+      if (hourlyChart) hourlyChart.destroy();
+
+      const gridColor = cssVar("--chart-grid");
+      const tickColor = cssVar("--chart-tick");
+      const crimson = cssVar("--brand-crimson");
+      const amber = cssVar("--amber-accent");
+
+      hourlyChart = new Chart(ctx, {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Revenue (PHP)",
+              data: revData,
+              backgroundColor: crimson + "cc",
+              borderRadius: 6,
+              yAxisID: "y"
+            },
+            {
+              type: "line",
+              label: "Orders",
+              data: ordersData,
+              borderColor: amber,
+              backgroundColor: amber,
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 3.5,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { labels: { color: tickColor, font: { weight: "700" } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor } },
+            y: {
+              position: "left",
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: tickColor, callback: v => "P" + v }
+            },
+            y1: {
+              position: "right",
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { color: tickColor, precision: 0 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderItemsChartAndList(filtered) {
+      const map = new Map();
+      for (const r of filtered) {
+        const items = Array.isArray(r.items) ? r.items : [];
+        for (const it of items) {
+          const name = normalizeItemName(it.name);
+          const qty = Number(it.quantity) || 0;
+          const rev = qty * (Number(it.unit_price) || 0);
+          const cur = map.get(name) || { name, qty: 0, rev: 0 };
+          cur.qty += qty;
+          cur.rev += rev;
+          map.set(name, cur);
+        }
+      }
+
+      const sorted = Array.from(map.values()).sort((a, b) => b.qty - a.qty || b.rev - a.rev);
+      const top = sorted.slice(0, 8);
+
+      const ctx = document.getElementById("items-chart").getContext("2d");
+      if (itemsChart) itemsChart.destroy();
+
+      const gridColor = cssVar("--chart-grid");
+      const tickColor = cssVar("--chart-tick");
+      const emerald = cssVar("--emerald-accent");
+
+      itemsChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: top.map(x => x.name),
+          datasets: [{
+            label: "Units Sold",
+            data: top.map(x => x.qty),
+            backgroundColor: emerald + "cc",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
+            y: { grid: { display: false }, ticks: { color: tickColor } }
+          }
+        }
+      });
+
+      const listEl = document.getElementById("item-rank-list");
+      if (!sorted.length) {
+        listEl.innerHTML = '<div class="empty-state">No item sales in selected period.</div>';
+        return;
+      }
+
+      listEl.innerHTML = sorted.map((item, i) => `
+        <div class="rank-row">
+          <span class="rank-num">${i + 1}</span>
+          <span class="rank-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+          <span class="rank-qty">${item.qty} sold</span>
+          <span class="rank-rev">${peso(item.rev)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderPaymentChart(cashRev, gcashRev) {
+      const ctx = document.getElementById("payment-chart").getContext("2d");
+      if (paymentChart) paymentChart.destroy();
+
+      const tickColor = cssVar("--chart-tick");
+      const emerald = cssVar("--emerald-accent");
+      const blue = cssVar("--blue-accent");
+
+      paymentChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: ["Cash", "GCash"],
+          datasets: [{
+            data: [Number(cashRev.toFixed(2)), Number(gcashRev.toFixed(2))],
+            backgroundColor: [emerald, blue],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          plugins: {
+            legend: { position: "bottom", labels: { color: tickColor, font: { weight: "700" } } }
+          }
+        }
+      });
+    }
+
+    function renderTable(filtered) {
+      const q = searchQuery.trim().toLowerCase();
+      const rows = filtered.filter(r => {
+        if (!q) return true;
+        const code = String(r.receipt_code || "").toLowerCase();
+        const txn = String(r.transaction_number || "");
+        const itemsText = (Array.isArray(r.items) ? r.items.map(i => i.name).join(" ") : "").toLowerCase();
+        return code.includes(q) || txn.includes(q) || itemsText.includes(q);
+      });
+
+      document.getElementById("table-count-sub").textContent = rows.length + " receipt" + (rows.length === 1 ? "" : "s") + " shown";
+      const tbody = document.getElementById("receipts-tbody");
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No matching receipts found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.slice(0, 100).map(r => {
+        const items = Array.isArray(r.items) ? r.items : [];
+        const itemsSummary = items.map(i => `${i.quantity}x ${i.name}`).join(", ");
+        const method = String(r.payment_method || "Cash");
+        const isGcash = method.toLowerCase().includes("gcash");
+        const disc = Number(r.discount_amount || 0);
+        const total = Number(r.total_amount ?? r.subtotal ?? 0);
+        const code = encodeURIComponent(r.receipt_code || "");
+        return `
+          <tr>
+            <td><strong>#${escapeHtml(String(r.transaction_number ?? "--"))}</strong></td>
+            <td>${escapeHtml(r.transaction_time || r._date.toLocaleString())}</td>
+            <td>${escapeHtml(itemsSummary || "--")}</td>
+            <td><span class="method-badge ${isGcash ? "method-gcash" : "method-cash"}">${escapeHtml(method)}</span></td>
+            <td>${disc > 0 ? "-" + peso(disc) : "--"}</td>
+            <td><strong>${peso(total)}</strong></td>
+            <td>${r.receipt_code ? `<a class="pdf-link" href="${RECEIPT_FN_URL}${code}" target="_blank" rel="noopener">View PDF</a>` : "--"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderDashboard() {
+      const filtered = getFilteredReceipts();
+
+      let netRev = 0;
+      let grossRev = 0;
+      let totalDiscounts = 0;
+      let totalItems = 0;
+      let cashRev = 0;
+      let gcashRev = 0;
+      let cashCount = 0;
+      let gcashCount = 0;
+      const hourCounts = new Array(24).fill(0);
+
+      for (const r of filtered) {
+        const sub = Number(r.subtotal ?? r.total_amount ?? 0);
+        const disc = Number(r.discount_amount ?? 0);
+        const total = Number(r.total_amount ?? (sub - disc));
+        netRev += total;
+        grossRev += sub;
+        totalDiscounts += disc;
+
+        if (Array.isArray(r.items)) {
+          for (const it of r.items) totalItems += Number(it.quantity) || 0;
+        }
+
+        const method = String(r.payment_method || "Cash").toLowerCase();
+        if (method.includes("gcash")) {
+          gcashRev += total;
+          gcashCount++;
+        } else {
+          cashRev += total;
+          cashCount++;
+        }
+        hourCounts[r._date.getHours()] += 1;
+      }
+
+      let peakH = -1;
+      let peakOrders = 0;
+      for (let h = 0; h < 24; h++) {
+        if (hourCounts[h] > peakOrders) {
+          peakOrders = hourCounts[h];
+          peakH = h;
+        }
+      }
+
+      const periodLabel = currentRange === "today" ? "Today" : currentRange === "7d" ? "Last 7 Days" : currentRange === "custom" ? customDate : "All Time";
+      document.getElementById("kpi-period-pill").textContent = periodLabel;
+      document.getElementById("kpi-revenue").textContent = peso(netRev);
+      document.getElementById("kpi-revenue-sub").textContent = `Gross ${peso(grossRev)} | Discounts ${peso(totalDiscounts)}`;
+      document.getElementById("kpi-orders").textContent = String(filtered.length);
+      document.getElementById("kpi-items-pill").textContent = `${totalItems} items`;
+      document.getElementById("kpi-aov").textContent = "Avg. order value: " + peso(filtered.length ? netRev / filtered.length : 0);
+
+      const cashPct = netRev > 0 ? Math.round((cashRev / netRev) * 100) : 0;
+      document.getElementById("kpi-cash-pct").textContent = `${cashPct}% Cash`;
+      document.getElementById("kpi-payment-split").textContent = `${peso(cashRev)} / ${peso(gcashRev)}`;
+      document.getElementById("kpi-payment-sub").textContent = `${cashCount} Cash | ${gcashCount} GCash orders`;
+
+      document.getElementById("kpi-peak-hour").textContent = peakH >= 0 ? formatHourLabel(peakH) : "--";
+      document.getElementById("kpi-peak-orders").textContent = `${peakOrders} order${peakOrders === 1 ? "" : "s"}`;
+
+      renderHourlyChart(filtered);
+      renderItemsChartAndList(filtered);
+      renderPaymentChart(cashRev, gcashRev);
+      renderTable(filtered);
+    }
+
+    function buildDemoReceipts() {
+      const now = new Date();
+      const mkTime = (daysAgo, hour24, min) => {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, hour24, min, 15);
+        const ampm = hour24 >= 12 ? "PM" : "AM";
+        const h12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+        return {
+          str: `${localYmd(d)} ${pad2(h12)}:${pad2(min)}:15 ${ampm}`,
+          date: d
+        };
+      };
+      const samples = [
+        [0, 9, 18, "Cash", "", 0, [{ name: "Pork Siomai (per piece) (w/ Toyo & Calamansi, Chili Garlic)", quantity: 5, unit_price: 10 }, { name: "Gulaman Drink (Small)", quantity: 1, unit_price: 5 }]],
+        [0, 10, 42, "GCash", "", 0, [{ name: "Siomai Rice Meal (5 pcs + rice) (w/ Fried Garlic, Chili Garlic)", quantity: 2, unit_price: 50 }, { name: "Bottled Water", quantity: 2, unit_price: 15 }]],
+        [0, 11, 25, "Cash", "", 0, [{ name: "Beef Siomai (per piece) (w/ Toyo & Calamansi)", quantity: 8, unit_price: 12 }, { name: "Softdrinks (Coke Mismo)", quantity: 1, unit_price: 35 }]],
+        [0, 12, 10, "GCash", "", 0, [{ name: "Siomai Rice Meal (5 pcs + rice) (w/ Extra Rice)", quantity: 3, unit_price: 50 }, { name: "Gulaman Drink (Large)", quantity: 3, unit_price: 10 }]],
+        [0, 12, 34, "Cash", "Senior / PWD", 20, [{ name: "Pork Siomai (per piece) (w/ Toyo & Calamansi, Fried Garlic)", quantity: 10, unit_price: 10 }, { name: "Chicken Siomai (per piece)", quantity: 5, unit_price: 10 }]],
+        [0, 12, 51, "GCash", "", 0, [{ name: "Jumbo Siomai (per piece) (w/ Chili Garlic)", quantity: 6, unit_price: 15 }, { name: "Softdrinks (Sprite)", quantity: 2, unit_price: 35 }]],
+        [0, 13, 15, "Cash", "", 0, [{ name: "Siomai Rice Meal (5 pcs + rice)", quantity: 2, unit_price: 50 }, { name: "Gulaman Drink (Small)", quantity: 2, unit_price: 5 }]],
+        [0, 15, 22, "Cash", "", 0, [{ name: "Pork Siomai (per piece) (w/ Chili Garlic)", quantity: 12, unit_price: 10 }, { name: "Bottled Water", quantity: 1, unit_price: 15 }]],
+        [0, 17, 5, "GCash", "", 0, [{ name: "Jumbo Siomai (per piece) (w/ Toyo & Calamansi, Fried Garlic)", quantity: 8, unit_price: 15 }, { name: "Gulaman Drink (Large)", quantity: 2, unit_price: 10 }]],
+        [0, 18, 19, "Cash", "", 0, [{ name: "Siomai Rice Meal (5 pcs + rice) (w/ Fried Garlic, Chili Garlic)", quantity: 4, unit_price: 50 }, { name: "Softdrinks (Royal)", quantity: 2, unit_price: 35 }]],
+        [0, 18, 44, "GCash", "", 0, [{ name: "Beef Siomai (per piece) (w/ Chili Garlic)", quantity: 10, unit_price: 12 }, { name: "Pork Siomai (per piece)", quantity: 10, unit_price: 10 }]],
+        [0, 19, 12, "Cash", "", 0, [{ name: "Chicken Siomai (per piece) (w/ Toyo & Calamansi)", quantity: 8, unit_price: 10 }, { name: "Gulaman Drink (Large)", quantity: 2, unit_price: 10 }]],
+        [1, 11, 40, "Cash", "", 0, [{ name: "Pork Siomai (per piece)", quantity: 15, unit_price: 10 }, { name: "Siomai Rice Meal (5 pcs + rice)", quantity: 2, unit_price: 50 }]],
+        [1, 13, 10, "GCash", "", 0, [{ name: "Beef Siomai (per piece)", quantity: 10, unit_price: 12 }, { name: "Softdrinks (Coke Mismo)", quantity: 3, unit_price: 35 }]],
+        [1, 18, 25, "Cash", "", 0, [{ name: "Jumbo Siomai (per piece)", quantity: 8, unit_price: 15 }, { name: "Gulaman Drink (Large)", quantity: 4, unit_price: 10 }]],
+        [2, 12, 30, "GCash", "", 0, [{ name: "Siomai Rice Meal (5 pcs + rice)", quantity: 5, unit_price: 50 }, { name: "Bottled Water", quantity: 3, unit_price: 15 }]],
+        [2, 17, 50, "Cash", "", 0, [{ name: "Pork Siomai (per piece)", quantity: 20, unit_price: 10 }, { name: "Chicken Siomai (per piece)", quantity: 10, unit_price: 10 }]],
+        [3, 12, 15, "Cash", "", 0, [{ name: "Beef Siomai (per piece)", quantity: 12, unit_price: 12 }, { name: "Siomai Rice Meal (5 pcs + rice)", quantity: 3, unit_price: 50 }]]
+      ];
+      return samples.map((s, idx) => {
+        const [daysAgo, h, m, method, discName, discPct, items] = s;
+        const t = mkTime(daysAgo, h, m);
+        const subtotal = items.reduce((acc, it) => acc + it.quantity * it.unit_price, 0);
+        const discountAmount = Number(((subtotal * discPct) / 100).toFixed(2));
+        const total = Number((subtotal - discountAmount).toFixed(2));
+        return {
+          transaction_number: 100 + samples.length - idx,
+          receipt_code: "",
+          transaction_time: t.str,
+          payment_method: method,
+          subtotal,
+          discount_name: discName,
+          discount_percent: discPct,
+          discount_amount: discountAmount,
+          total_amount: total,
+          items,
+          _date: t.date,
+          _isDemo: true
+        };
+      });
+    }
+
+    function applyReceiptSource() {
+      const statusEl = document.getElementById("sync-status");
+      const demoLabel = document.getElementById("demo-label");
+      const pastReceipts = includePastData ? buildDemoReceipts() : [];
+      allReceipts = [...liveReceipts, ...pastReceipts].sort((a, b) => b._date - a._date);
+      demoLabel.textContent = includePastData ? "Past Data: ON" : "Past Data: OFF";
+      statusEl.textContent = includePastData
+        ? `Live (${liveReceipts.length}) + Past Data (${pastReceipts.length}) • Updated ${new Date().toLocaleTimeString()}`
+        : `Live • ${liveReceipts.length} total receipts loaded • Updated ${new Date().toLocaleTimeString()}`;
+      renderDashboard();
+    }
+
+    async function fetchReceipts() {
+      const statusEl = document.getElementById("sync-status");
+      statusEl.textContent = "Syncing receipts from Supabase...";
+      try {
+        const res = await fetch(`${SUPABASE_REST_URL}/receipts?select=*&order=id.desc&limit=1000`, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        liveReceipts = (Array.isArray(data) ? data : []).map(r => ({
+          ...r,
+          _date: parseReceiptDate(r)
+        }));
+        applyReceiptSource();
+      } catch (err) {
+        statusEl.textContent = "Supabase offline — showing sample data (" + err.message + ")";
+        liveReceipts = [];
+        applyReceiptSource();
+      }
+    }
+
+    document.querySelectorAll("#range-group .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#range-group .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRange = btn.dataset.range;
+        document.getElementById("custom-date").value = "";
+        customDate = "";
+        renderDashboard();
+      });
+    });
+
+    document.getElementById("custom-date").addEventListener("change", e => {
+      if (e.target.value) {
+        customDate = e.target.value;
+        currentRange = "custom";
+        document.querySelectorAll("#range-group .seg-btn").forEach(b => b.classList.remove("active"));
+        renderDashboard();
+      }
+    });
+
+    document.getElementById("group-items-btn").addEventListener("click", e => {
+      groupBaseItems = !groupBaseItems;
+      e.currentTarget.textContent = "Group Base Items: " + (groupBaseItems ? "ON" : "OFF");
+      renderDashboard();
+    });
+
+    document.getElementById("receipt-search").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderTable(getFilteredReceipts());
+    });
+
+    document.getElementById("demo-toggle").addEventListener("click", () => {
+      includePastData = !includePastData;
+      applyReceiptSource();
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", fetchReceipts);
+
+    fetchReceipts();
+    setInterval(fetchReceipts, 30000);
+  </script>
+</body>
+</html>

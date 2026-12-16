@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b182e">
+  <meta name="description" content="Mang Delfin Siomai House - Savory, freshly steamed authentic Filipino siomai, rice meals, and cold drinks with live order queue tracking and digital QR receipts.">
+  <title>Mang Delfin Siomai House — Fresh Steamed Dumplings & Live Queue</title>
+
+  <link rel="icon" type="image/x-icon" href="assets/app.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header header-in" id="site-header">
+    <div class="header-container">
+      <a class="brand" href="#top">
+        <img class="brand-logo-img" src="assets/logo.png" alt="Mang Delfin Siomai House logo">
+        <div class="brand-text">
+          <span class="title">Mang Delfin</span>
+          <span class="tagline">Siomai House</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="#queue">Live Queue</a>
+        <a class="nav-link" href="#menu">Our Menu</a>
+        <a class="nav-link" href="#receipt">Digital Receipt</a>
+        <a class="nav-link" href="#about">Our Story</a>
+        <a class="nav-tv-badge" href="tv.html" target="_blank" rel="noopener">
+          <span class="beacon-dot"></span>
+          <span>TV Display</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+      </nav>
+
+      <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero-section">
+      <div class="hero-bg-accent"></div>
+      <div class="hero-container">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>Steamed Fresh to Order Daily</span>
+          </div>
+          <h1 class="hero-title">
+            Big flavor, wrapped fresh <span class="accent-word">every day.</span>
+          </h1>
+          <p class="hero-desc">
+            Savory, freshly steamed siomai crafted with real meat, paired with our signature chili garlic, calamansi soy dip, and hearty rice meals made for every craving.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">
+              <span>Explore Our Menu</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a class="btn btn-secondary" href="#queue">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Track Live Queue</span>
+            </a>
+          </div>
+          <div class="hero-guarantees">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Free Chili Garlic &amp; Toasted Garlic</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Paperless QR Receipts</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast Counter Pickup</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase-spacer"></div>
+          <div class="hero-floating-card">
+            <div class="floating-left">
+              <div class="floating-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <div class="floating-text">
+                <strong>Best-Seller Meal</strong>
+                <span>5 pcs Siomai + Steamed Rice</span>
+              </div>
+            </div>
+            <span class="floating-price">₱50</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-item reveal">
+        <div class="stat-icon-bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 1 1-8 0c0-4 3-6 4-9z"></path></svg>
+        </div>
+        <div class="stat-data">
+          <strong>Fresh Daily</strong>
+          <span>Never frozen extenders</span>
+        </div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon-bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+        </div>
+        <div class="stat-data">
+          <strong>9 Selections</strong>
+          <span>Siomai, Combos &amp; Drinks</span>
+        </div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon-bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <div class="stat-data">
+          <strong>QR Verified</strong>
+          <span>Digital receipts on phone</span>
+        </div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon-bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        </div>
+        <div class="stat-data">
+          <strong>Live Queue</strong>
+          <span>Real-time counter display</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="queue" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Real-Time Kitchen Sync</span>
+        <h2 class="section-title">Live Order Queue Board</h2>
+        <p class="section-subtitle">Keep an eye on your waiting number. When your number turns green under <strong>Ready for Pickup</strong>, step up to the counter!</p>
+      </div>
+
+      <div class="queue-wrapper reveal">
+        <div class="queue-controls-bar">
+          <div class="queue-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="queue-search-input" placeholder="Search ticket # (e.g. 14)..." autocomplete="off">
+          </div>
+
+          <div class="queue-btn-group">
+            <button class="icon-btn" id="queue-chime-toggle" title="Toggle audio chime">
+              <span id="chime-icon" style="display:inline-flex;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
+              <span id="chime-text">Chime On</span>
+            </button>
+            <button class="icon-btn" id="queue-refresh-btn" title="Refresh order status">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Refresh</span>
+            </button>
+            <a class="btn btn-outline" href="tv.html" target="_blank" rel="noopener" style="padding: 7px 14px; font-size: 0.85rem;">
+              <span>Open TV View</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="queue-columns">
+
+          <div class="queue-column col-prep reveal reveal-left">
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <span class="status-dot dot-prep"></span>
+                <h3>Preparing</h3>
+              </div>
+              <span class="col-count-badge badge-prep" id="count-preparing">0 orders</span>
+            </div>
+            <div id="queue-preparing" class="queue-items-container">
+              <div class="empty-state-box">
+                <p>No orders currently being prepared</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-column col-ready reveal reveal-right">
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <span class="status-dot dot-ready"></span>
+                <h3>Ready for Pickup</h3>
+              </div>
+              <span class="col-count-badge badge-ready" id="count-ready">0 ready</span>
+            </div>
+            <div id="queue-ready" class="queue-items-container">
+              <div class="empty-state-box">
+                <p>No orders ready for pickup yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="queue-footer-info">
+          <span style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amber-600);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Live updates broadcast via cloud WebSockets · Auto-polls every 10 seconds</span>
+          <span>Tip: Leave this page open on your phone to hear the ready chime.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Our Menu & Specialties</span>
+        <h2 class="section-title">Fresh Flavors for Every Craving</h2>
+        <p class="section-subtitle">Every order includes our signature spicy chili garlic sauce, calamansi soy dip, and crispy toasted garlic topping.</p>
+      </div>
+
+      <div class="menu-filter-nav reveal">
+        <button class="filter-pill active" data-filter="all">All Items</button>
+        <button class="filter-pill" data-filter="siomai">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 5V3"></path></svg>
+          <span>Steamed Dumplings</span>
+        </button>
+        <button class="filter-pill" data-filter="meals">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1v1a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-1a1 1 0 0 1 1-1Z"></path><path d="M8 21h8"></path></svg>
+          <span>Rice Meals</span>
+        </button>
+        <button class="filter-pill" data-filter="drinks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"></path><path d="M9 8v12"></path><path d="M5 8h12v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z"></path><path d="M6 2l2 6"></path></svg>
+          <span>Drinks &amp; Beverages</span>
+        </button>
+      </div>
+
+      <div class="menu-items-grid">
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="siomai" data-menu-codes="1">
+          <div class="card-media">
+            <span class="media-badge">Classic Favorite</span>
+            <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=500&h=300&fit=crop&q=80" alt="Pork Siomai dumplings" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Pork Siomai</h3>
+              <span class="card-price">₱10 <small style="font-size:0.75rem; color:var(--text-muted);">/pc</small></span>
+            </div>
+            <p class="card-desc">Tender ground pork seasoned with secret spices, wrapped thin and steamed piping hot.</p>
+            <div class="card-addons-pill">✓ Free Toyo, Calamansi, Garlic & Chili</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="1">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #1</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="siomai" data-menu-codes="2">
+          <div class="card-media">
+            <span class="media-badge">Lean & Tasty</span>
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&h=300&fit=crop&q=80" alt="Chicken Siomai dumplings" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Chicken Siomai</h3>
+              <span class="card-price">₱10 <small style="font-size:0.75rem; color:var(--text-muted);">/pc</small></span>
+            </div>
+            <p class="card-desc">Light and juicy chicken filling, perfectly seasoned and steamed to delicate tenderness.</p>
+            <div class="card-addons-pill">✓ Free Toyo, Calamansi, Garlic & Chili</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="2">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #2</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="siomai" data-menu-codes="3">
+          <div class="card-media">
+            <span class="media-badge">Hearty & Rich</span>
+            <img src="https://images.unsplash.com/photo-1523905330026-b8bd1f5f320e?w=500&h=300&fit=crop&q=80" alt="Beef Siomai dumplings" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Beef Siomai</h3>
+              <span class="card-price">₱12 <small style="font-size:0.75rem; color:var(--text-muted);">/pc</small></span>
+            </div>
+            <p class="card-desc">Savory beef dumpling packed with deep aromatic umami and hearty meatiness.</p>
+            <div class="card-addons-pill">✓ Free Toyo, Calamansi, Garlic & Chili</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="3">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #3</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="siomai" data-menu-codes="4">
+          <div class="card-media">
+            <span class="media-badge">Big Bite</span>
+            <img src="https://images.unsplash.com/photo-1638502338747-f7f368214cce?w=500&h=300&fit=crop&q=80" alt="Jumbo size siomai dumplings" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Jumbo Siomai</h3>
+              <span class="card-price">₱15 <small style="font-size:0.75rem; color:var(--text-muted);">/pc</small></span>
+            </div>
+            <p class="card-desc">An extra-large, satisfying dumpling packed with double the meat filling for serious cravings.</p>
+            <div class="card-addons-pill">✓ Free Toyo, Calamansi, Garlic & Chili</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="4">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card featured reveal reveal-scale" data-category="meals" data-menu-codes="5">
+          <div class="card-media">
+            <span class="media-badge bestseller"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=500&h=300&fit=crop&q=80" alt="Siomai Rice Meal bowl" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Siomai Rice Meal</h3>
+              <span class="card-price">₱50</span>
+            </div>
+            <p class="card-desc">Five savory pieces of siomai served over hot steamed rice. (Free Extra Rice option available on request!).</p>
+            <div class="card-addons-pill highlight">✓ Extra Rice Option Free + Full Condiments</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="5">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #5</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="drinks" data-menu-codes="6">
+          <div class="card-media">
+            <span class="media-badge">Cold Drinks</span>
+            <img src="assets/bottled-water.jpg" alt="Cold bottled mineral water" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Bottled Water</h3>
+              <span class="card-price">₱15</span>
+            </div>
+            <p class="card-desc">Purified and chilled drinking water (500ml) to refresh your palate.</p>
+            <div class="card-addons-pill">✓ Chilled & Sealed</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="6">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #6</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="drinks" data-menu-codes="7">
+          <div class="card-media">
+            <span class="media-badge">Ice Cold</span>
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500&h=300&fit=crop&q=80" alt="Cold soda bottles and cans" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Cold Softdrinks</h3>
+              <span class="card-price">₱35</span>
+            </div>
+            <p class="card-desc">Choose from: <strong>Coke Mismo</strong>, <strong>Sprite</strong>, <strong>Royal</strong>, <strong>Lemon</strong>, or <strong>RC Cola</strong>.</p>
+            <div class="card-addons-pill">✓ 5 Flavors Available at Counter</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="7">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Code #7</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-dish-card reveal reveal-scale" data-category="drinks" data-menu-codes="8,9">
+          <div class="card-media">
+            <span class="media-badge">Sweet Merienda</span>
+            <img src="https://images.unsplash.com/photo-1531264071041-3a69924b182d?w=500&h=300&fit=crop&q=80" alt="Iced gulaman cooler drink" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-header-line">
+              <h3 class="card-title">Sweet Gulaman Drink</h3>
+              <span class="card-price">₱5 <small style="font-size:0.75rem; color:var(--text-muted);">(Sm) / ₱10 (Lg)</small></span>
+            </div>
+            <p class="card-desc">Classic brown sugar iced drink infused with chewy sweet gelatin bits. Traditional Filipino favorite.</p>
+            <div class="card-addons-pill">✓ Small ₱5 · Large ₱10</div>
+            <div class="card-footer">
+              <span class="stock-status-pill" data-stock-code="8">● Checking availability…</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--crimson-700);">Codes #8 & #9</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="receipt" class="section" style="background:#ffffff; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); max-width:none; padding-left:max(calc((100% - 1240px)/2 + 24px),24px); padding-right:max(calc((100% - 1240px)/2 + 24px),24px);">
+      <div class="receipt-layout">
+        <div class="receipt-info-pane reveal reveal-left">
+          <span class="section-eyebrow">Eco-Friendly & Instant</span>
+          <h2>Digital Receipt & Verification</h2>
+          <p>Scanned your QR code at the Mang Delfin counter? You can view, verify, and download your official transaction invoice right on your phone.</p>
+
+          <div style="background:var(--bg-card-alt); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px; margin-bottom:24px;">
+            <div style="display:flex; align-items:center; gap:10px; font-weight:700; color:var(--crimson-800); margin-bottom:6px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Secure Cloud Verification</span>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+              Every transaction generates an authentic cryptographic GUID. Only valid receipts stored in our database can be verified.
+            </p>
+          </div>
+        </div>
+
+        <div class="lookup-tabs-wrap reveal reveal-right">
+          <div class="lookup-tabs-header">
+            <button class="tab-nav-btn active" data-tab="tab-camera">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <span>Scan Camera</span>
+            </button>
+            <button class="tab-nav-btn" data-tab="tab-upload">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>Upload QR</span>
+            </button>
+            <button class="tab-nav-btn" data-tab="tab-manual">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h0"></path><path d="M2 9.5h20"></path></svg>
+              <span>Enter Code</span>
+            </button>
+          </div>
+
+          <div class="lookup-tab-pane active" id="tab-camera">
+            <div id="reader" class="camera-preview-box">
+              <div class="scan-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <p>Click "Start Camera" to scan your receipt QR code</p>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="start-scan" style="width:100%; margin-top:16px;">
+              <span>Start Camera Scanner</span>
+            </button>
+          </div>
+
+          <div class="lookup-tab-pane" id="tab-upload">
+            <label class="upload-dropzone" for="qr-upload" style="display:block;">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="margin:0 auto 12px; color:var(--crimson-700);"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m16 16-4-4-4 4"></path></svg>
+              <strong style="display:block; font-size:1.05rem; color:var(--crimson-900); margin-bottom:4px;">Upload Receipt QR Image</strong>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Click to choose photo or drag & drop</span>
+              <input id="qr-upload" type="file" accept="image/*" hidden>
+            </label>
+          </div>
+
+          <div class="lookup-tab-pane" id="tab-manual">
+            <form class="manual-entry-form" id="manual-code-form">
+              <div>
+                <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:6px; color:var(--text-main);">Receipt Reference Code</label>
+                <input class="form-input" id="manual-code-input" placeholder="e.g. MDSH-77AACE8C-9323-4E21" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                <span>Verify & Open Receipt</span>
+              </button>
+            </form>
+          </div>
+
+          <p id="scanner-status" style="font-size:0.82rem; color:var(--text-dim); text-align:center; padding:12px 24px; margin:0; border-top:1px solid var(--border-light);">
+            Ready to verify your official receipt.
+          </p>
+        </div>
+      </div>
+
+      <div class="recent-lookups-block reveal">
+        <div class="recent-header">
+          <h3>Recent Receipt Lookups on this Device</h3>
+          <button class="btn btn-outline" id="clear-recent" style="padding:4px 10px; font-size:0.8rem;">Clear History</button>
+        </div>
+        <div id="recent-list" class="recent-cards-list">
+          <p class="empty-state-box" style="padding:20px; background:var(--bg-card-alt); border-radius:var(--radius-sm);">No previous receipts scanned on this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="about-grid">
+        <div class="story-card-banner reveal reveal-left">
+          <span class="story-tag">Mang Delfin Heritage</span>
+          <h2>Authentic Siomai, Every Bite.</h2>
+          <p>
+            Started with a passion for comforting Filipino street food, Mang Delfin Siomai House is committed to serving freshly steamed, generously wrapped siomai made from real meat and aromatic seasonings.
+          </p>
+          <div class="story-features-list">
+            <div class="story-feature-item">
+              <span class="feature-check-icon">✓</span>
+              <div>
+                <strong>Zero Filler Guarantee:</strong> Pure ground meat filling without rubbery artificial extenders.
+              </div>
+            </div>
+            <div class="story-feature-item">
+              <span class="feature-check-icon">✓</span>
+              <div>
+                <strong>Secret Chili Garlic:</strong> Slow-simmered garlic crisps in spicy chili infused oil.
+              </div>
+            </div>
+            <div class="story-feature-item">
+              <span class="feature-check-icon">✓</span>
+              <div>
+                <strong>Modern Service:</strong> Fast ordering, real-time TV waiting queues, and paperless digital receipts.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-right">
+          <span class="section-eyebrow">Quality & Hygiene</span>
+          <h2 class="section-title">Freshness You Can Trust</h2>
+          <p style="color:var(--text-muted); line-height:1.7; margin-bottom:20px;">
+            We steam our dumplings in batches throughout the day to guarantee every bite arrives piping hot, juicy, and full of natural flavor.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px; box-shadow:var(--shadow-sm);">
+              <strong style="color:var(--crimson-800); display:flex; align-items:center; gap:8px; font-size:1.05rem; margin-bottom:6px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-600);"><path d="M12 2c1 3 4 5 4 9a4 4 0 1 1-8 0c0-4 3-6 4-9z"></path></svg>
+                100% Fresh
+              </strong>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Prepared in sanitary food prep facilities every morning.</span>
+            </div>
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px; box-shadow:var(--shadow-sm);">
+              <strong style="color:var(--crimson-800); display:flex; align-items:center; gap:8px; font-size:1.05rem; margin-bottom:6px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-600);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Under 5 Mins
+              </strong>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Quick-service counter flow optimized for your lunch and merienda.</span>
+            </div>
+            <div style="grid-column:1 / -1; background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px; box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+              <div>
+                <strong style="color:var(--crimson-800); display:flex; align-items:center; gap:8px; font-size:1.05rem; margin-bottom:4px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-600);"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  Visit Our Counter
+                </strong>
+                <span style="font-size:0.85rem; color:var(--text-muted);">Open daily 9:00 AM – 9:00 PM in Antipolo City, Rizal. Cash &amp; GCash accepted.</span>
+              </div>
+              <a class="btn btn-outline" href="#queue" style="padding:8px 14px; font-size:0.84rem; white-space:nowrap;">Live Queue</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="receipt-modal-backdrop" class="receipt-modal-backdrop" aria-hidden="true" style="display:none;">
+    <div class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+      <div class="receipt-modal-header">
+        <div class="modal-brand-wrap">
+          <div class="modal-brand-badge">MD</div>
+          <div>
+            <h3 id="receipt-modal-title" style="font-size:1.15rem; margin:0; color:var(--crimson-900);">Official Receipt</h3>
+            <span style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700;">Mang Delfin Siomai House</span>
+          </div>
+        </div>
+        <button id="receipt-modal-close" style="background:none; border:none; cursor:pointer; color:var(--text-muted); padding:4px;" aria-label="Close dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="receipt-modal-loading" class="receipt-modal-body" style="text-align:center;">
+        <div style="width:44px; height:44px; border:4px solid var(--border-light); border-top-color:var(--crimson-700); border-radius:50%; margin:0 auto 16px; animation: modalSpin 0.8s linear infinite;"></div>
+        <h4 id="receipt-modal-loading-title" style="margin-bottom:8px; font-family:'Fraunces',serif; font-size:1.2rem; color:var(--crimson-900);">Verifying Receipt...</h4>
+        <p id="receipt-modal-loading-msg" style="font-size:0.88rem; color:var(--text-muted); margin:0;">Connecting to cloud database and fetching official transaction records...</p>
+      </div>
+
+      <div id="receipt-modal-success" class="receipt-modal-body" style="display:none;">
+        <div class="receipt-paper-box">
+          <div class="receipt-paper-header">
+            <img src="assets/logo.png" onerror="this.src='../assets/logo.png'" alt="Mang Delfin" class="receipt-paper-logo">
+            <h4>MANG DELFIN SIOMAI HOUSE</h4>
+            <p class="receipt-store-loc">Antipolo City, Rizal · Fresh Steamed Daily</p>
+            <span class="receipt-verified-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Verified Official Receipt
+            </span>
+          </div>
+
+          <div class="receipt-meta-grid">
+            <div class="receipt-meta-item">
+              <span>Waiting #</span>
+              <strong id="modal-receipt-waiting">--</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>Transaction</span>
+              <strong id="modal-receipt-txn">--</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>Payment</span>
+              <strong id="modal-receipt-method">--</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>Date &amp; Time</span>
+              <strong id="modal-receipt-date">--</strong>
+            </div>
+          </div>
+
+          <div class="receipt-code-strip">
+            <span>Receipt ID:</span>
+            <code id="modal-receipt-code">--</code>
+            <button type="button" id="modal-copy-code" class="receipt-copy-btn" title="Copy receipt code">Copy</button>
+          </div>
+
+          <div class="receipt-items-label">Items Purchased</div>
+          <div id="modal-receipt-items" class="modal-items-scroll"></div>
+
+          <div class="receipt-summary-lines">
+            <div class="receipt-data-row">
+              <span>Subtotal</span>
+              <span id="modal-receipt-subtotal">₱0.00</span>
+            </div>
+            <div class="receipt-data-row" id="modal-discount-row" style="display:none;">
+              <span id="modal-discount-name">Discount</span>
+              <span id="modal-receipt-discount" style="color:var(--emerald-600);">-₱0.00</span>
+            </div>
+            <div class="receipt-data-row total-row">
+              <span>Total Amount</span>
+              <span id="modal-receipt-total">₱0.00</span>
+            </div>
+            <div class="receipt-data-row">
+              <span>Amount Paid</span>
+              <span id="modal-receipt-paid">₱0.00</span>
+            </div>
+            <div class="receipt-data-row">
+              <span>Change</span>
+              <span id="modal-receipt-change">₱0.00</span>
+            </div>
+          </div>
+
+          <div class="receipt-paper-footer">Salamat po! Balik ka ulit!</div>
+        </div>
+
+        <div class="receipt-modal-actions-grid">
+          <button id="modal-view-pdf" class="btn btn-primary receipt-btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>View PDF</span>
+          </button>
+          <button id="modal-download-pdf" class="btn btn-secondary receipt-btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download</span>
+          </button>
+          <button id="modal-print-receipt" class="btn btn-outline receipt-btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="receipt-modal-error" class="receipt-modal-body" style="display:none; text-align:center;">
+        <div style="width:52px; height:52px; border-radius:50%; background:#fee2e2; color:#dc2626; display:grid; place-items:center; margin:0 auto 16px; font-size:1.6rem; font-weight:bold;">!</div>
+        <h4 id="receipt-modal-error-title" style="font-family:'Fraunces',serif; font-size:1.25rem; color:#dc2626; margin-bottom:8px;">Receipt Not Found</h4>
+        <p id="receipt-modal-error-msg" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">Could not verify this receipt code.</p>
+        <button id="modal-dismiss-error" class="btn btn-secondary" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+@keyframes modalSpin { to { transform: rotate(360deg); } }
+</style>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand reveal">
+        <h4>Mang Delfin Siomai House</h4>
+        <p>Big flavor, wrapped fresh every day. The quick-service siomai kiosk built with passion for genuine Filipino comfort food.</p>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#queue">Order Queue Status</a></li>
+          <li><a href="#menu">Menu & Pricing</a></li>
+          <li><a href="#receipt">Digital Receipt Scanner</a></li>
+          <li><a href="tv.html" target="_blank">Full-Screen TV Display</a></li>
+          <li><a href="admin.html" target="_blank">Sales &amp; Analytics Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal">
+        <h5>Store Info</h5>
+        <ul class="footer-links">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Mon - Sun: 9:00 AM - 9:00 PM</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Antipolo City, Rizal</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg><span>Dine-In &amp; Take-Out Available</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg><span>Cash &amp; GCash Accepted</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Mang Delfin Siomai House. All rights reserved.</span>
+      <span>Native Win32 POS + Supabase Realtime Architecture</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

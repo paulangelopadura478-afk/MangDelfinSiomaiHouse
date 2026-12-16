@@ -1,0 +1,16 @@
+*.pdf
+*.docx
+generate_*.py
+docs_reviewer.html
+MangDelfin_Research_Paper.html
+node_modules/
+.vscode/
+.supabase/
+plugins/
+Qt6*.dll
+qt.conf
+receipt_qr_*.png
+transactions_log.txt
+stock_orders_log.txt
+stock_data.txt
+supabase/.temp/
